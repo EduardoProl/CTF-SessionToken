@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureApp — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green:   #00ff9d;
+      --dimgreen: #00c97a;
+      --red:     #ff3e5e;
+      --yellow:  #ffb834;
+      --bg:      #050a0e;
+      --panel:   #0a1118;
+      --border:  #0f2233;
+      --text:    #8baab8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Share Tech Mono', monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,157,.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,157,.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    /* top bar */
+    nav {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--panel);
+      position: relative;
+      z-index: 1;
+    }
+    .nav-logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .nav-logo span { color: var(--green); }
+
+    .nav-sep { flex: 1; }
+
+    .nav-user {
+      font-size: .75rem;
+      letter-spacing: .1em;
+      color: var(--dimgreen);
+    }
+    .nav-user::before { content: '● '; font-size: .5rem; vertical-align: middle; }
+
+    form.logout-form { margin: 0; }
+    .btn-logout {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .75rem;
+      padding: 6px 14px;
+      cursor: pointer;
+      letter-spacing: .1em;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-logout:hover { border-color: var(--red); color: var(--red); }
+
+    /* main */
+    main {
+      flex: 1;
+      padding: 48px 32px;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .greeting {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .greeting span { color: var(--green); }
+
+    .subline {
+      font-size: .72rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: #2a4a5e;
+      margin-bottom: 40px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .info-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 20px 22px;
+      position: relative;
+    }
+    .info-card .label {
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #2a4a5e;
+      margin-bottom: 8px;
+    }
+    .info-card .value {
+      font-size: .9rem;
+      color: var(--green);
+      word-break: break-all;
+    }
+    .info-card .value.user { color: #fff; font-size: 1.1rem; }
+
+    .token-card {
+      grid-column: 1 / -1;
+    }
+
+    .admin-link {
+      display: inline-block;
+      border: 1px solid var(--yellow);
+      color: var(--yellow);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: 11px 22px;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+    .admin-link:hover { background: var(--yellow); color: var(--bg); }
+
+    .error-box {
+      background: rgba(255,62,94,.07);
+      border: 1px solid rgba(255,62,94,.3);
+      color: var(--red);
+      font-size: .8rem;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      letter-spacing: .05em;
+    }
+    .error-box::before { content: '⚠  '; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">Secure<span>App</span></div>
+    <div class="nav-sep"></div>
+    <div class="nav-user">{{ username }}</div>
+    <form class="logout-form" method="POST" action="/ui/logout">
+      <button class="btn-logout" type="submit">Terminar sessão</button>
+    </form>
+  </nav>
+
+  <main>
+    <div class="greeting">Olá, <span>{{ username }}</span></div>
+    <div class="subline">Sessão activa // acesso autorizado</div>
+
+    {% if error %}
+    <div class="error-box">{{ error }}</div>
+    {% endif %}
+
+    <div class="cards">
+      <div class="info-card">
+        <div class="label">Utilizador autenticado</div>
+        <div class="value user">{{ username }}</div>
+      </div>
+      <div class="info-card">
+        <div class="label">Nível de acesso</div>
+        <div class="value">{{ 'administrador' if username == 'admin' else 'utilizador' }}</div>
+      </div>
+      <div class="info-card token-card">
+        <div class="label">Token de sessão</div>
+        <div class="value">{{ token }}</div>
+      </div>
+    </div>
+
+    <a class="admin-link" href="/ui/admin">→ Painel de Administração</a>
+  </main>
+</body>
+</html>

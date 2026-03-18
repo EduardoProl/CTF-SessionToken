@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureApp — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green:   #00ff9d;
+      --dimgreen: #00c97a;
+      --red:     #ff3e5e;
+      --bg:      #050a0e;
+      --panel:   #0a1118;
+      --border:  #0f2233;
+      --text:    #8baab8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Share Tech Mono', monospace;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* grid background */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,157,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,157,.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    /* scanning line */
+    body::after {
+      content: '';
+      position: fixed;
+      left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--green), transparent);
+      opacity: .15;
+      animation: scan 6s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes scan { from { top: -2px; } to { top: 100vh; } }
+
+    .card {
+      width: 420px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 0;
+      position: relative;
+      box-shadow: 0 0 60px rgba(0,255,157,.05), inset 0 1px 0 rgba(0,255,157,.06);
+    }
+
+    .card-header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--border);
+    }
+    .dot:nth-child(1) { background: #ff3e5e44; border: 1px solid #ff3e5e; }
+    .dot:nth-child(2) { background: #ffb83444; border: 1px solid #ffb834; }
+    .dot:nth-child(3) { background: #00ff9d22; border: 1px solid var(--green); }
+
+    .card-title {
+      margin-left: auto;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #2a4a5e;
+    }
+
+    .card-body { padding: 36px 28px 32px; }
+
+    .logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: .05em;
+      margin-bottom: 4px;
+    }
+    .logo span { color: var(--green); }
+
+    .subtitle {
+      font-size: .72rem;
+      color: #2a4a5e;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    label {
+      display: block;
+      font-size: .7rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: #2a6a4a;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--green);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .95rem;
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color .2s;
+      margin-bottom: 20px;
+      caret-color: var(--green);
+    }
+    input:focus { border-color: var(--dimgreen); }
+
+    button[type="submit"] {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      padding: 12px;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+      margin-top: 4px;
+    }
+    button[type="submit"]:hover {
+      background: var(--green);
+      color: var(--bg);
+    }
+
+    .error {
+      background: rgba(255,62,94,.07);
+      border: 1px solid rgba(255,62,94,.3);
+      color: var(--red);
+      font-size: .78rem;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      letter-spacing: .05em;
+    }
+    .error::before { content: '✗  '; }
+
+    .corner {
+      position: absolute;
+      width: 12px; height: 12px;
+      border-color: var(--green);
+      border-style: solid;
+      opacity: .4;
+    }
+    .corner-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .corner-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+    .corner-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+    .corner-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <div class="card-header">
+      <div class="dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <span class="card-title">auth.v2 // session</span>
+    </div>
+
+    <div class="card-body">
+      <div class="logo">Secure<span>App</span></div>
+      <div class="subtitle">Authentication required</div>
+
+      {% if error %}
+      <div class="error">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" action="/ui/login">
+        <label for="username">Utilizador</label>
+        <input type="text" id="username" name="username" autocomplete="off" autofocus>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password">
+
+        <button type="submit">→ Entrar</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

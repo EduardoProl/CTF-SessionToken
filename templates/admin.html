@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureApp — Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green:   #00ff9d;
+      --dimgreen: #00c97a;
+      --red:     #ff3e5e;
+      --yellow:  #ffb834;
+      --bg:      #050a0e;
+      --panel:   #0a1118;
+      --border:  #0f2233;
+      --text:    #8baab8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Share Tech Mono', monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,62,94,.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,62,94,.015) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    nav {
+      border-bottom: 1px solid #1a0a10;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #0d080a;
+    }
+    .nav-logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-sep { flex: 1; }
+    .nav-badge {
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      background: rgba(255,62,94,.1);
+      border: 1px solid rgba(255,62,94,.3);
+      color: var(--red);
+      padding: 4px 10px;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+    }
+
+    .container { width: 100%; max-width: 620px; }
+
+    /* blinking alert header */
+    .alert-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .alert-icon {
+      font-size: 1.4rem;
+      animation: blink 1.2s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .alert-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    /* main panel */
+    .panel {
+      background: #0d080a;
+      border: 1px solid #2a0a14;
+      padding: 36px;
+      position: relative;
+    }
+
+    .corner {
+      position: absolute;
+      width: 14px; height: 14px;
+      border-color: var(--red);
+      border-style: solid;
+      opacity: .5;
+    }
+    .corner-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .corner-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+    .corner-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+    .corner-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+    .pwned {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+      line-height: 1;
+    }
+    .pwned .accent { color: var(--red); }
+
+    .tagline {
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #4a1a22;
+      margin-bottom: 32px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #1a0a10;
+      margin: 28px 0;
+    }
+
+    .field { margin-bottom: 20px; }
+    .field-label {
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #4a1a22;
+      margin-bottom: 6px;
+    }
+    .field-value {
+      font-size: .9rem;
+      color: var(--text);
+    }
+
+    .flag-box {
+      background: rgba(255,62,94,.06);
+      border: 1px solid rgba(255,62,94,.25);
+      padding: 16px 20px;
+      margin-top: 28px;
+    }
+    .flag-label {
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 8px;
+      opacity: .7;
+    }
+    .flag-value {
+      font-size: 1rem;
+      color: var(--red);
+      letter-spacing: .05em;
+      word-break: break-all;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 28px;
+      font-size: .75rem;
+      letter-spacing: .1em;
+      color: #4a1a22;
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .back-link:hover { color: var(--red); }
+    .back-link::before { content: '← '; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">Secure<span>App</span></div>
+    <div class="nav-sep"></div>
+    <div class="nav-badge">⚠ acesso privilegiado</div>
+  </nav>
+
+  <main>
+    <div class="container">
+
+      <div class="alert-header">
+        <div class="alert-icon">⚠</div>
+        <div class="alert-title">Painel de Administração — Acesso Concedido</div>
+      </div>
+
+      <div class="panel">
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+
+        <div class="pwned">Sessão <span class="accent">comprometida</span></div>
+        <div class="tagline">token de sessão previsto com sucesso // mt19937 state recovery</div>
+
+        <hr class="divider">
+
+        <div class="field">
+          <div class="field-label">Método de ataque</div>
+          <div class="field-value">PRNG weak seed + HMAC-MD5 key recovery</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Descrição</div>
+          <div class="field-value">
+            O token de sessão foi previsto sem acesso à password do administrador,
+            através da reconstrução do estado interno do MT19937 e da chave HMAC
+            embebida no código-fonte.
+          </div>
+        </div>
+
+        <div class="flag-box">
+          <div class="flag-label">Flag</div>
+          <div class="flag-value">{{ flag }}</div>
+        </div>
+
+        <a class="back-link" href="/dashboard">Voltar ao dashboard</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>
