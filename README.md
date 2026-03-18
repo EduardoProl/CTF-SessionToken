@@ -131,14 +131,3 @@ O exploit faz login como `alice` para observar e confirmar o formato do token, f
 document.cookie = "session_token=<TOKEN_PREVISTO>; path=/";
 location.href = "/ui/admin";
 ```
-
----
-
-## Correcções (para discussão pós-exercício)
-
-| Vulnerabilidade | Correcção |
-|---|---|
-| Payload controlado pelo cliente | Nunca armazenar identidade no token do lado do cliente — usar sessões server-side com ID opaco (`secrets.token_hex(32)`) |
-| Chave HMAC embebida | Carregar de variável de ambiente ou cofre de segredos; nunca commitar no repositório |
-| Chave fraca | Usar chave com entropia suficiente (mínimo 32 bytes aleatórios) |
-| HMAC-MD5 | Substituir por HMAC-SHA256 ou usar uma biblioteca de tokens estabelecida (ex: `itsdangerous`) |
